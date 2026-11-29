@@ -14,27 +14,60 @@ double to_celsius(float fahrenheit) { return (5.0 / 9.0) * (fahrenheit - 32); }
 // Convert celsius to fahrenheit.
 double to_fahrenheit(float celsius) { return celsius * (9.0 / 5.0) + 32; }
 
-int get_string(char char_array[], int max_chars)
+// Print vertical histogram.
+int print_vert_histogram(unsigned int char_counts[], unsigned int max_chars)
 {
-    int i;
+    unsigned int highest = 0;
 
-    for (i = 0; (char_array[i] = getchar()) != EOF && i < max_chars; ++i) {
-        /* Empty block */
+    // Find the highest value in char_array.
+    for (unsigned int i = 0; i < max_chars; ++i) {
+        if (char_counts[i] > highest) {
+            highest = char_counts[i];
+        }
     }
 
-    char_array[i] = '\0';
+    while (highest) {
+        printf("%4d ", highest);
 
-    return 0;
-}
+        for (unsigned int j = 0; j < max_chars; ++j) {
+            if (char_counts[j] >= highest) {
+                putchar('*');
+                putchar(' ');
+            } else if (char_counts[j]) {
+                putchar(' ');
+                putchar(' ');
+            }
+        }
 
-// Print vertical histogram.
-int print_vert_histogram(char char_array[], int max_chars)
-{
+        putchar('\n');
+        --highest;
+    }
+
+    printf("     ");
+    for (unsigned int i = 0; i < max_chars; ++i) {
+        if (char_counts[i]) {
+            putchar(i);
+            putchar(' ');
+        }
+    }
+    putchar('\n');
+
     return 0;
 }
 
 // Print horizontal histogram.
-int print_hor_histogram(char char_array[], int max_chars)
+int print_hor_histogram(unsigned int char_counts[], unsigned int max_chars)
 {
+    for (unsigned int i = 0; i < max_chars; ++i) {
+        if (char_counts[i]) {
+            putchar(i);
+            putchar(' ');
+            for (unsigned int j = 0; j < char_counts[i]; ++j) {
+                putchar('*');
+            }
+            putchar('\n');
+        }
+    }
+
     return 0;
 }
