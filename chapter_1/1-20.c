@@ -32,6 +32,8 @@ int main()
             ++cur_column;
         }
     }
+
+    return 0;
 }
 
 unsigned int detab(unsigned int column)
