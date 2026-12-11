@@ -25,6 +25,10 @@ int main()
                 putchar('\t');
                 num_spaces = 0;
             }
+        } else if (c == '\t') {
+            putchar(c);
+            cur_column = cur_column + (TAB_STOP - ((cur_column - 1) % TAB_STOP)) - 1;
+            num_spaces = 0;
         } else if (c == '\n') {
             putchar('\n');
             cur_column = 0;
