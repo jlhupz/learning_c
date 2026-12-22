@@ -21,7 +21,7 @@ int main()
     int c, i;
     char line[MAX_LINE] = {0};
 
-    for (i = 0; (line[i] = c = getchar()) != EOF && i < MAX_LINE - 1; ++i) 
+    for (i = 0; (line[i] = c = getchar()) != EOF && i < MAX_LINE - 1; ++i)
     {
         // Empty block
     }
@@ -39,38 +39,49 @@ int fold_line(char line[])
     unsigned int pos_last_blank = 0;
     unsigned int last_index = 0;
 
-    for (int i = 0; line[i]; ++i)
+    for (unsigned int i = 0; line[i]; ++i)
     {
-        if (line[i] == ' ' || line[i] == '\t' || line[i] == '\n')
+        ++pos_column;
+        if (line[i] == ' ' || line[i] == '\t')
         {
+            if (line[i] == '\t')
+            {
+                pos_column += TAB_STOP - (pos_column % TAB_STOP);
+            }
             pos_last_blank = i;
         }
-
-        if (pos_column >= LINE_WIDTH)
+        else if (line[i] == '\n')
         {
+            while (last_index <= i)
+            {
+                putchar(line[last_index++]);
+            }
+            pos_column = 0;
+            pos_last_blank = 0;
+        }
+        else if (pos_column >= LINE_WIDTH)
+        {
+            if (line[i + 1] == ' ' || line[i + 1] == '\t' || pos_last_blank == 0)
+            {
+                pos_last_blank = i + 1;
+            }
             while (last_index < pos_last_blank)
             {
                 putchar(line[last_index++]);
             }
             putchar('\n');
-            last_index++;
-            pos_column = i - pos_last_blank;
+            if (pos_last_blank != 0)
+            {
+                last_index++;
+                pos_column = i - pos_last_blank;
+            }
+            else
+            {
+                pos_column = 0;
+            }
             pos_last_blank = 0;
-        }
-
-        if (line[i] == '\t')
-        {
-            pos_column += TAB_STOP - (pos_column % TAB_STOP);
-        }
-        else if (line[i] == '\n')
-        {
-            putchar(line[pos_last_blank]);
-            pos_column = 0;
-            pos_last_blank = 0;
-        }
-        else
-        {
-            ++pos_column;
         }
     }
+
+    return 0;
 }
