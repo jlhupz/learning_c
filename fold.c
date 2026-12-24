@@ -19,7 +19,7 @@ int main()
             int i;
 
             // Search backwards from the fold limit to find a space or tab
-            for (i = start + LINE_WIDTH - 1; i > start && line[i] != ' ' && line[i] != '\t'; --i)
+            for (i = start + LINE_WIDTH; i > start && line[i] != ' ' && line[i] != '\t'; --i)
             {
                 // Empty block
             }
@@ -27,11 +27,11 @@ int main()
             if (i == start)
             {
                 // Massive word boundary condition!
-                i = start + LINE_WIDTH - 1;
+                i = start + LINE_WIDTH;
             }
 
             // Print exactly this chunk
-            for (int j = start; j <= i; ++j)
+            for (int j = start; j < i; ++j)
             {
                 putchar(line[j]);
             }
@@ -39,7 +39,14 @@ int main()
 
             // Move the start index forward for the next chunk
             // (This safely skips over the space we folded on!)
-            start = i + 1;
+            if (line[i] == ' ' || line[i] == '\t')
+            {
+                start = i + 1;
+            }
+            else
+            {
+                start = i;
+            }
         }
         // Print the remaining characters of the line
         printf("%s", &line[start]);
