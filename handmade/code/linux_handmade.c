@@ -34,10 +34,31 @@ int main(void)
     while (is_running)
     {
         XNextEvent(display, &event);
-        if (event.type == KeyPress)
+        /*if (event.type == KeyPress)
         {
             printf("Key presssed, exiting ...\n");
             is_running = 0;
+        }
+        */
+        switch (event.type)
+        {
+        case Expose:
+        {
+            printf("Window exposed! Painting...\n");
+            XFillRectangle(display, window, DefaultGC(display, screen), 100, 100, 200, 150);
+        }
+        break;
+        case KeyPress:
+        {
+            printf("Key pressed, exiting...\n");
+            is_running = 0;
+        }
+        break;
+        default:
+        {
+            // Empty block
+        }
+        break;
         }
     }
     XCloseDisplay(display);
